@@ -1,0 +1,96 @@
+'''
+Problem 1
+
+Define the Villager class with properties name, species, catchphrase, and furniture.
+'''
+
+'''
+class Villager:
+    def __init__(self, name, species, catchphrase):
+        self.name = name
+        self.species = species
+        self.catchphrase = catchphrase
+        self.furniture = []
+
+# Example Usage:
+apollo = Villager("Apollo", "Eagle", "pah")
+print(apollo.name)
+print(apollo.species)
+print(apollo.catchphrase)
+print(apollo.furniture)
+
+# Time Complexity:
+# O(1)
+
+# Space Complexity:
+# O(1)
+'''
+'''
+Problem 2
+
+Add valid items to a villager’s furniture list.
+'''
+
+'''
+class Villager:
+    def __init__(self, name, species, personality, catchphrase):
+        self.name = name
+        self.species = species
+        self.personality = personality
+        self.catchphrase = catchphrase
+        self.furniture = []
+
+    def add_item(self, item_name):
+        valid_items = ["acoustic guitar", "ironwood kitchenette", "rattan armchair", "kotatsu", "cacao tree"]
+        if item_name in valid_items:
+            self.furniture.append(item_name)
+        else:
+            print("Invalid item")
+
+# Example Usage:
+bob = Villager("Bob", "Cat", "Lazy", "pthhpth")
+bob.add_item("kotatsu")
+bob.add_item("table")
+print(bob.furniture)
+
+# Time Complexity:
+# O(1)
+
+# Space Complexity:
+# O(1)
+'''
+'''
+Problem 3
+
+Return names of villagers with a specific personality type.
+'''
+
+
+class Villager:
+    def __init__(self, name, species, personality, catchphrase):
+        self.name = name
+        self.species = species
+        self.personality = personality
+        self.catchphrase = catchphrase
+        self.furniture = []
+
+def of_personality_type(townies, personality_type):
+    result = []
+    for villager in townies:
+        if villager.personality == personality_type:
+            result.append(villager.name)
+    return result
+
+# Example Usage:
+v1 = Villager("Bob", "Cat", "Lazy", "pthhpth")
+v2 = Villager("Apollo", "Eagle", "Cranky", "pah")
+v3 = Villager("Filbert", "Squirrel", "Lazy", "bucko")
+
+print(of_personality_type([v1, v2, v3], "Lazy"))
+
+# Time Complexity:
+# O(n)
+
+# Space Complexity:
+# O(n)
+

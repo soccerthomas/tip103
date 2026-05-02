@@ -1,0 +1,196 @@
+''' 
+Problem 1 - Ivy Cutting
+
+You have a trailing ivy plant represented by a binary tree. You want to take a cutting to start a new plant using the rightmost vine in the plant. Given the root of the plant, return a list with the value of each node in the path from the root node to the rightmost leaf node. If there is no right child, return only the root node value (the rightmost path in this case is just the root node).
+
+Evaluate the time and space complexity of your function. Define your variables and provide a rationale for why you believe your solution has the stated time and space complexity. Assume the input tree is balanced when calculating time and space complexity.
+
+'''
+'''
+class TreeNode:
+    def __init__(self, value, left=None, right=None):
+        self.val = value
+        self.left = left
+        self.right = right
+
+def right_vine(root):
+    right_path = []
+    current = root
+    while current:
+        right_path.append(current.val)
+        if current.right:
+            current = current.right
+        else:
+            break      
+    return right_path
+        '''
+'''
+class TreeNode:
+    def __init__(self, value, left=None, right=None):
+        self.val = value
+        self.left = left
+        self.right = right
+
+def right_vine(root):
+    if root is None:
+        return []
+    return [root.val] + right_vine(root.right)
+
+# Example Usage:
+
+"""
+        Root
+      /      \
+    Node1    Node2
+  /         /    \
+Leaf1    Leaf2  Leaf3
+"""
+ivy1 = TreeNode("Root", 
+                TreeNode("Node1", TreeNode("Leaf1")),
+                TreeNode("Node2", TreeNode("Leaf2"), TreeNode("Leaf3")))
+
+"""
+      Root
+      /  
+    Node1
+    /
+  Leaf1  
+"""
+ivy2 = TreeNode("Root", TreeNode("Node1", TreeNode("Leaf1")))
+
+print(right_vine(ivy1))
+print(right_vine(ivy2))
+
+'''
+
+'''
+problem 3
+
+You have a large overgrown Magnolia tree that's in desperate need of some pruning. Before you can prune the tree, you need to do a full survey of the tree to evaluate which sections need to be pruned.
+
+Given the root of a binary tree representing the magnolia, return a list of the values of each node using a postorder traversal. In a postorder traversal, you explore the left subtree first, then the right subtree, and finally the root. Postorder traversals are often used when deleting nodes from a tree.
+
+Evaluate the time and space complexity of your function. Define your variables and provide a rationale for why you believe your solution has the stated time and space complexity. Assume the input tree is balanced when calculating time and space complexity.
+'''
+
+'''
+class TreeNode:
+    def __init__(self, value, left=None, right=None):
+        self.val = value
+        self.left = left
+        self.right = right
+
+def survey_tree(root):
+    if root is None:
+        return []
+    left = survey_tree(root.left)
+    right = survey_tree(root.right)
+    return left + right + [root.val]
+
+magnolia = TreeNode("Root", 
+                TreeNode("Node1", TreeNode("Leaf1")),
+                        TreeNode("Node2", TreeNode("Leaf2"), TreeNode("Leaf3")))
+
+print(survey_tree(magnolia))
+
+'''
+
+'''
+
+Problem 4
+
+A local flower shop stores its inventory in a binary tree, where each node represents their current stock of a flower variety. Given the root of a binary tree inventory, return the sum of all the flower stock in the store.
+
+Evaluate the time and space complexity of your function. Define your variables and provide a rationale for why you believe your solution has the stated time and space complexity. Assume the input tree is balanced when calculating time and space complexity.
+
+'''
+'''
+class TreeNode:
+    def __init__(self, value, left=None, right=None):
+        self.val = value
+        self.left = left
+        self.right = right
+
+def sum_inventory(inventory):
+    if inventory is None:
+        return 0
+    left = sum_inventory(inventory.left)
+    right = sum_inventory(inventory.right)
+    
+    return left + right + inventory.val
+
+# Example Usage:
+
+"""
+     40
+    /  \
+   5   10
+  /   /  \
+20   1   30
+"""
+
+inventory = TreeNode(40, 
+                    TreeNode(5, TreeNode(20)),
+                            TreeNode(10, TreeNode(1), TreeNode(30)))
+
+print(sum_inventory(inventory))
+'''
+
+'''
+
+Problem 5
+
+You have a fruit tree represented as a binary tree. Given the root of the tree, evaluate the amount of fruit your tree will yield this year. The tree has the following form:
+
+Leaf nodes have an integer value.
+Non-leaf nodes have a string value of either "+", "-", "*", or "-".
+The yield of a the tree is calculated as follows:
+
+If the node is a leaf node, the yield is the value of the node.
+Otherwise evaluate the node's two children and apply the mathematical operation of its value with the children's evaluations.
+Return the result of evaluating the root node.
+
+Evaluate the time and space complexity of your function. Define your variables and provide a rationale for why you believe your solution has the stated time and space complexity. Assume the input tree is balanced when calculating time and space complexity.
+'''
+
+class TreeNode:
+    def __init__(self, value, left=None, right=None):
+        self.val = value
+        self.left = left
+        self.right = right
+
+def calculate_yield(root):
+    if root.left is None and root.right is None:
+        return root.val
+    left = calculate_yield(root.left)
+    right = calculate_yield(root.right)
+    
+    if root.val == "+":
+        return left + right
+    elif root.val == "-":
+        return left - right
+    elif root.val == "*":
+        return left * right
+    elif root.val == "/":
+        return left / right
+    
+# Example Usage:
+
+"""
+      +
+     / \ 
+    /   \
+   -     *
+  / \   / \
+ 4   2 10  2
+"""
+
+root = TreeNode("+")
+root.left = TreeNode("-")
+root.right = TreeNode("*")
+root.left.left = TreeNode(4)
+root.left.right = TreeNode(2)
+root.right.left = TreeNode(10)
+root.right.right = TreeNode(2)
+
+print(calculate_yield(root))

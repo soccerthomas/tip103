@@ -1,0 +1,102 @@
+'''
+Problem 1
+
+Filter brands that meet a given sustainability criterion.
+'''
+
+'''
+def filter_sustainable_brands(brands, criterion):
+    result = []
+    for brand in brands:
+        if criterion in brand["criteria"]:
+            result.append(brand["name"])
+    return result
+
+# Example Usage:
+brands = [
+    {"name": "EcoWear", "criteria": ["eco-friendly", "ethical"]},
+    {"name": "FastStyle", "criteria": ["cheap"]},
+    {"name": "GreenFit", "criteria": ["eco-friendly", "carbon-neutral"]}
+]
+
+print(filter_sustainable_brands(brands, "eco-friendly"))
+
+# Time Complexity:
+# O(n * k)
+
+# Space Complexity:
+# O(n)
+'''
+'''
+Problem 2
+
+Count how many times each material appears across all brands.
+'''
+
+'''
+def count_material_usage(brands):
+    material_count = {}
+
+    for brand in brands:
+        for material in brand["materials"]:
+            if material in material_count:
+                material_count[material] += 1
+            else:
+                material_count[material] = 1
+
+    return material_count
+
+# Example Usage:
+brands = [
+    {"name": "EcoWear", "materials": ["cotton", "hemp"]},
+    {"name": "GreenFit", "materials": ["hemp", "bamboo"]},
+    {"name": "NatureLine", "materials": ["cotton", "bamboo"]}
+]
+
+print(count_material_usage(brands))
+
+# Time Complexity:
+# O(n * m)
+
+# Space Complexity:
+# O(m)
+'''
+'''
+Problem 3
+
+Return materials that appear more than once.
+'''
+
+
+def find_trending_materials(brands):
+    material_count = {}
+
+    for brand in brands:
+        for material in brand["materials"]:
+            if material in material_count:
+                material_count[material] += 1
+            else:
+                material_count[material] = 1
+
+    trending = []
+    for material in material_count:
+        if material_count[material] > 1:
+            trending.append(material)
+
+    return trending
+
+# Example Usage:
+brands = [
+    {"name": "EcoWear", "materials": ["cotton", "hemp"]},
+    {"name": "GreenFit", "materials": ["hemp", "bamboo"]},
+    {"name": "NatureLine", "materials": ["cotton", "bamboo"]}
+]
+
+print(find_trending_materials(brands))
+
+# Time Complexity:
+# O(n * m)
+
+# Space Complexity:
+# O(m)
+

@@ -1,0 +1,194 @@
+'''
+Problem 1
+
+Return a list of lists representing each level of the tree.
+'''
+
+'''
+from collections import deque
+
+class Puff:
+    def __init__(self, flavor, left=None, right=None):
+        self.val = flavor
+        self.left = left
+        self.right = right
+
+def listify_design(design):
+    if not design:
+        return []
+
+    result = []
+    queue = deque([design])
+
+    while queue:
+        size = len(queue)
+        level = []
+
+        for _ in range(size):
+            node = queue.popleft()
+            level.append(node.val)
+
+            if node.left:
+                queue.append(node.left)
+            if node.right:
+                queue.append(node.right)
+
+        result.append(level)
+
+    return result
+
+# Example Usage:
+root = Puff("vanilla", Puff("chocolate"), Puff("strawberry"))
+print(listify_design(root))
+
+# Time Complexity:
+# O(n)
+
+# Space Complexity:
+# O(n)
+'''
+'''
+Problem 2
+
+Return values in zigzag level order.
+'''
+
+'''
+from collections import deque
+
+class TreeNode:
+    def __init__(self, flavor, left=None, right=None):
+        self.val = flavor
+        self.left = left
+        self.right = right
+
+def zigzag_icing_order(cupcakes):
+    if not cupcakes:
+        return []
+
+    result = []
+    queue = deque([cupcakes])
+    left_to_right = True
+
+    while queue:
+        size = len(queue)
+        level = deque()
+
+        for _ in range(size):
+            node = queue.popleft()
+
+            if left_to_right:
+                level.append(node.val)
+            else:
+                level.appendleft(node.val)
+
+            if node.left:
+                queue.append(node.left)
+            if node.right:
+                queue.append(node.right)
+
+        result.extend(level)
+        left_to_right = not left_to_right
+
+    return result
+
+# Example Usage:
+root = TreeNode("vanilla", TreeNode("chocolate"), TreeNode("strawberry"))
+print(zigzag_icing_order(root))
+
+# Time Complexity:
+# O(n)
+
+# Space Complexity:
+# O(n)
+''''''
+Problem 2
+
+Return values in zigzag level order.
+'''
+
+
+from collections import deque
+
+class TreeNode:
+    def __init__(self, flavor, left=None, right=None):
+        self.val = flavor
+        self.left = left
+        self.right = right
+
+def zigzag_icing_order(cupcakes):
+    if not cupcakes:
+        return []
+
+    result = []
+    queue = deque([cupcakes])
+    left_to_right = True
+
+    while queue:
+        size = len(queue)
+        level = deque()
+
+        for _ in range(size):
+            node = queue.popleft()
+
+            if left_to_right:
+                level.append(node.val)
+            else:
+                level.appendleft(node.val)
+
+            if node.left:
+                queue.append(node.left)
+            if node.right:
+                queue.append(node.right)
+
+        result.extend(level)
+        left_to_right = not left_to_right
+
+    return result
+
+# Example Usage:
+root = TreeNode("vanilla", TreeNode("chocolate"), TreeNode("strawberry"))
+print(zigzag_icing_order(root))
+
+# Time Complexity:
+# O(n)
+
+# Space Complexity:
+# O(n)
+'''
+'''
+Problem 3
+
+Convert BST to a larger order tree.
+'''
+
+'''
+class TreeNode:
+    def __init__(self, order_size, left=None, right=None):
+        self.val = order_size
+        self.left = left
+        self.right = right
+
+def larger_order_tree(orders):
+    def helper(node, total):
+        if not node:
+            return total
+
+        total = helper(node.right, total)
+        node.val += total
+        total = node.val
+        return helper(node.left, total)
+
+    helper(orders, 0)
+    return orders
+
+# Example Usage:
+root = TreeNode(4, TreeNode(2), TreeNode(6))
+larger_order_tree(root)
+
+# Time Complexity:
+# O(n)
+
+# Space Complexity:
+# O(log n)
+

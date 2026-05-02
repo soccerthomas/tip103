@@ -1,0 +1,94 @@
+'''
+Problem 1
+
+Create the lexicographically smallest guest order that matches the I and D arrival pattern.
+'''
+
+'''
+def arrange_guest_arrival_order(arrival_pattern):
+    n = len(arrival_pattern)
+    guest_order = []
+    stack = []
+
+    for i in range(n + 1):
+        stack.append(str(i + 1))
+        if i == n or arrival_pattern[i] == "I":
+            while stack:
+                guest_order.append(stack.pop())
+
+    return "".join(guest_order)
+
+# Example Usage:
+print(arrange_guest_arrival_order("IDID"))
+print(arrange_guest_arrival_order("III"))
+print(arrange_guest_arrival_order("DDI"))
+
+# Time Complexity:
+# O(n)
+
+# Space Complexity:
+# O(n)
+'''
+'''
+Problem 2
+
+Return the starting order so attendees are revealed in increasing order.
+'''
+
+'''
+from collections import deque
+
+def reveal_attendee_list_in_order(attendees):
+    n = len(attendees)
+    index_queue = deque(range(n))
+    result = [0] * n
+
+    for attendee in sorted(attendees):
+        result[index_queue.popleft()] = attendee
+        if index_queue:
+            index_queue.append(index_queue.popleft())
+
+    return result
+
+# Example Usage:
+print(reveal_attendee_list_in_order([17, 13, 11, 2, 3, 5, 7]))
+print(reveal_attendee_list_in_order([1, 1000]))
+
+# Time Complexity:
+# O(n log n)
+
+# Space Complexity:
+# O(n)
+'''
+
+Problem 3
+
+Rearrange attendees by priority while preserving relative order.
+
+
+'''
+def arrange_attendees_by_priority(attendees, priority):
+    less = []
+    equal = []
+    greater = []
+
+    for attendee in attendees:
+        if attendee < priority:
+            less.append(attendee)
+        elif attendee == priority:
+            equal.append(attendee)
+        else:
+            greater.append(attendee)
+
+    return less + equal + greater
+
+# Example Usage:
+print(arrange_attendees_by_priority([9, 12, 5, 10, 14, 3, 10], 10))
+print(arrange_attendees_by_priority([3, 5, 2, 5, 8], 5))
+
+# Time Complexity:
+# O(n)
+
+# Space Complexity:
+# O(n)
+

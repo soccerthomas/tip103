@@ -1,0 +1,74 @@
+'''
+Problem 1
+
+Write a function linear_search() to find the first index of a target in a list.
+Return -1 if not found.
+'''
+
+'''
+def linear_search(items, target):
+    for i in range(len(items)):
+        if items[i] == target:
+            return i
+    return -1
+
+# Example Usage:
+print(linear_search(["honey", "jar", "balloon"], "jar"))
+print(linear_search(["honey", "jar", "balloon"], "pooh"))
+
+# Time Complexity:
+# O(n)
+
+# Space Complexity:
+# O(1)
+'''
+'''
+Problem 2
+
+Given a list of operations, return the final value of tigger.
+'''
+
+'''
+def final_value_after_operations(operations):
+    tigger = 1
+    for op in operations:
+        if op == "bouncy" or op == "flouncy":
+            tigger += 1
+        elif op == "trouncy" or op == "pouncy":
+            tigger -= 1
+    return tigger
+
+# Example Usage:
+print(final_value_after_operations(["bouncy", "flouncy", "trouncy"]))
+print(final_value_after_operations(["pouncy", "pouncy", "bouncy"]))
+
+# Time Complexity:
+# O(n)
+
+# Space Complexity:
+# O(1)
+''''''
+Problem 3
+
+Remove substrings t, i, gg, and er from a string (case insensitive).
+'''
+
+
+def tiggerfy(word):
+    word = word.lower()
+    word = word.replace('t', '')
+    word = word.replace('i', '')
+    word = word.replace('gg', '')
+    word = word.replace('er', '')
+    return word
+
+# Example Usage:
+print(tiggerfy("Tigger"))
+print(tiggerfy("Triggering"))
+
+# Time Complexity:
+# O(n)
+
+# Space Complexity:
+# O(n)
+

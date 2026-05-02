@@ -1,0 +1,84 @@
+'''
+Problem 1
+
+Given a dictionary of locations and treasures, return the total number of treasures.
+'''
+
+'''
+def total_treasures(treasure_map):
+    total = 0
+    for location in treasure_map:
+        total += treasure_map[location]
+    return total
+
+# Example Usage:
+treasure_map1 = {
+    "Cove": 3,
+    "Beach": 7,
+    "Forest": 5
+}
+
+treasure_map2 = {
+    "Shipwreck": 10,
+    "Cave": 20,
+    "Lagoon": 15,
+    "Island Peak": 5
+}
+
+print(total_treasures(treasure_map1))
+print(total_treasures(treasure_map2))
+
+# Time Complexity:
+# O(n)
+
+# Space Complexity:
+# O(1)
+'''
+'''
+Problem 2
+
+Return True if a message contains every letter of the alphabet at least once.
+'''
+
+'''
+def can_trust_message(message):
+    alphabet = set("abcdefghijklmnopqrstuvwxyz")
+    message_set = set(message.replace(" ", ""))
+    return alphabet.issubset(message_set)
+
+# Example Usage:
+print(can_trust_message("the quick brown fox jumps over a lazy dog"))
+print(can_trust_message("hello world"))
+
+# Time Complexity:
+# O(n)
+
+# Space Complexity:
+# O(1)
+'''
+'''
+Problem 3
+
+Return all integers that appear twice in the list.
+'''
+
+
+def find_duplicate_chests(chests):
+    count = {}
+    for chest in chests:
+        if chest in count:
+            count[chest] += 1
+        else:
+            count[chest] = 1
+    return [c for c in count if count[c] == 2]
+
+# Example Usage:
+print(find_duplicate_chests([1,2,3,2,4,5,3]))
+print(find_duplicate_chests([1,1,2,3,4,4]))
+
+# Time Complexity:
+# O(n)
+
+# Space Complexity:
+# O(n)
+

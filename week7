@@ -1,0 +1,127 @@
+'''
+Problem 1
+
+Return the total number of sandwich layers using recursion.
+'''
+
+'''
+def count_layers(sandwich):
+    if not sandwich:
+        return 0
+    return 1 + count_layers(sandwich[1])
+
+# Example Usage:
+print(count_layers([[], [[]], [[[]]]]))
+
+# Time Complexity:
+# O(n)
+
+# Space Complexity:
+# O(n)
+'''
+'''
+Problem 2
+
+Reverse a string of orders using recursion.
+'''
+
+'''
+def reverse_helper(words):
+    if len(words) == 0:
+        return ""
+    if len(words) == 1:
+        return words[0]
+    return reverse_helper(words[1:]) + " " + words[0]
+
+def reverse_orders(orders):
+    words = orders.split()
+    return reverse_helper(words)
+
+# Example Usage:
+print(reverse_orders("sandwich soup salad"))
+print(reverse_orders("coffee bagel juice"))
+
+# Time Complexity:
+# O(n^2)
+
+# Space Complexity:
+# O(n)
+'''
+'''
+Problem 3
+
+Return True if coffee can be split evenly among n staff.
+'''
+
+'''
+def can_split_coffee(coffee, n):
+    total = sum(coffee)
+    if total % n != 0:
+        return False
+    target = total // n
+    return helper(coffee, n, target, 0)
+
+def helper(coffee, n, target, current):
+    if n == 0:
+        return True
+    if current == target:
+        return helper(coffee, n - 1, target, 0)
+    if not coffee:
+        return False
+
+    return helper(coffee[1:], n, target, current + coffee[0]) or \
+           helper(coffee[1:], n, target, current)
+
+# Example Usage:
+print(can_split_coffee([2, 4, 6, 8], 2))
+print(can_split_coffee([1, 2, 3], 2))
+
+# Time Complexity:
+# O(2^n)
+
+# Space Complexity:
+# O(n)
+'''
+'''
+Problem 4
+
+Merge two linked lists in alternating order.
+'''
+
+
+class Node:
+    def __init__(self, value, next=None):
+        self.value = value
+        self.next = next
+
+def merge_orders(sandwich_a, sandwich_b):
+    if not sandwich_a:
+        return sandwich_b
+    if not sandwich_b:
+        return sandwich_a
+
+    next_a = sandwich_a.next
+    next_b = sandwich_b.next
+
+    sandwich_a.next = sandwich_b
+    sandwich_b.next = merge_orders(next_a, next_b)
+
+    return sandwich_a
+
+# Example Usage:
+a = Node("a1", Node("a2", Node("a3")))
+b = Node("b1", Node("b2", Node("b3")))
+
+merged = merge_orders(a, b)
+
+current = merged
+while current:
+    print(current.value, end=" -> " if current.next else "\n")
+    current = current.next
+
+# Time Complexity:
+# O(n)
+
+# Space Complexity:
+# O(n)
+
